@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>District Triage Queue · Zekrom Diabetic Eye Screening</title>
+  <meta name="description" content="PHC screening registry, triage filters and hospital capacity model for the Coimbatore district diabetic eye screening network.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: IBM Plex Sans (UI), IBM Plex Mono (IDs, grades, scores), Source Serif 4 (report masthead), Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 + Bootstrap Icons 1.11.3 (jsDelivr CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our hospital design system (always last) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Institutional utility bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-network"><i class="bi bi-hospital" aria-hidden="true"></i>Coimbatore District Tele-Ophthalmology Network · <span class="mono">SIH26038</span></p>
+      <ul class="utility-links">
+        <li><i class="bi bi-telephone" aria-hidden="true"></i> Health helpline <a href="tel:104">104</a> · CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+        <li>Team Zekrom · MathWorks</li>
+        <li><span class="proto-tag">Academic prototype</span></li>
+        <li>
+          <button type="button" class="staff-pill" id="staffPill" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <span class="staff-dot" aria-hidden="true"></span><span data-staff-label>Operator login</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main header + navigation -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="6" fill="#0A3A5A"/>
+            <path d="M6 20c3.6-6.2 8.4-9.3 14-9.3S30.4 13.8 34 20c-3.6 6.2-8.4 9.3-14 9.3S9.6 26.2 6 20Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="20" cy="20" r="5.2" fill="#00897B" stroke="#D4A437" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="2" fill="#FFFFFF"/>
+          </svg>
+          <span>
+            <span class="brand-name">Zekrom</span>
+            <span class="brand-sub">Diabetic Eye Screening · Coimbatore</span>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="screening.html">Screening</a></li>
+            <li class="nav-item"><a class="nav-link" href="result.html">AI Result</a></li>
+            <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="workflow.html">PHC Workflow</a></li>
+          </ul>
+          <a class="btn btn-clinical btn-sm my-2 my-lg-0" href="screening.html"><i class="bi bi-plus-lg" aria-hidden="true"></i> New Screening</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">PHC Workflow</li>
+        </ol>
+        <h1>District triage queue</h1>
+        <p>All screenings saved in this browser, newest first. Open the scan or the report from any row.</p>
+      </div>
+      <a class="btn btn-clinical" href="screening.html"><i class="bi bi-person-plus" aria-hidden="true"></i> New screening</a>
+    </div>
+  </div>
+
+  <main id="main" class="container py-4">
+
+    <!-- ============ 1. Live KPI cards (numbers filled by fillHistoryStats) ============ -->
+    <section aria-labelledby="kpiTitle">
+      <h2 class="visually-hidden" id="kpiTitle">Queue summary</h2>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="kpi">
+            <span class="kpi-label">Patients screened</span>
+            <span class="kpi-num" data-stat="total">0</span>
+            <small><span data-stat="pending">0</span> waiting for doctor review</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi is-high">
+            <span class="kpi-label">High risk</span>
+            <span class="kpi-num" data-stat="high">0</span>
+            <small>Refer to CMCH / Aravind</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi is-routine">
+            <span class="kpi-label">Routine</span>
+            <span class="kpi-num" data-stat="routine">0</span>
+            <small>Re-screen in 12 months</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi is-blurry">
+            <span class="kpi-label">Blurry · retake</span>
+            <span class="kpi-num" data-stat="blurry">0</span>
+            <small>AI not run on these photos</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. PHC screening registry ============ -->
+    <section class="panel mt-4" aria-labelledby="registryTitle">
+      <div class="panel-head">
+        <h2 id="registryTitle"><i class="bi bi-list-columns-reverse" aria-hidden="true"></i> PHC screening registry</h2>
+        <span class="small-caps" id="resultCount">0 shown</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter by triage status">
+          <button type="button" class="filter-btn" data-filter="ALL" aria-pressed="true">All <span class="count" data-stat="total">0</span></button>
+          <button type="button" class="filter-btn" data-filter="HIGH RISK" aria-pressed="false"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> High risk <span class="count" data-stat="high">0</span></button>
+          <button type="button" class="filter-btn" data-filter="ROUTINE" aria-pressed="false"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Routine <span class="count" data-stat="routine">0</span></button>
+          <button type="button" class="filter-btn" data-filter="BLURRY" aria-pressed="false"><i class="bi bi-camera-fill" aria-hidden="true"></i> Blurry <span class="count" data-stat="blurry">0</span></button>
+        </div>
+        <div class="search-field">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="queueSearch">Search the queue</label>
+          <input class="form-control" type="search" id="queueSearch" placeholder="Search ID, name or village" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="clinical-table registry">
+          <caption class="visually-hidden">PHC screening registry with triage status and actions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Patient ID</th>
+              <th scope="col">Patient</th>
+              <th scope="col">PHC</th>
+              <th scope="col">Eye</th>
+              <th scope="col" class="num">IQA</th>
+              <th scope="col" class="num">Risk</th>
+              <th scope="col">Grade</th>
+              <th scope="col">Status</th>
+              <th scope="col">Doctor review</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-state mb-0" id="registryEmpty" hidden><i class="bi bi-search" aria-hidden="true"></i> No patients match this filter or search.</p>
+
+      <div class="panel-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="visually-note mb-0">Data lives only in this browser (localStorage key <span class="mono">zekromHistory</span>).</p>
+        <button type="button" class="btn btn-outline-clinical btn-sm" id="resetDemo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset to 6 demo patients</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. Hospital capacity model ============ -->
+    <section class="panel mt-4" aria-labelledby="simTitle">
+      <div class="panel-head">
+        <h2 id="simTitle"><i class="bi bi-diagram-3" aria-hidden="true"></i> Hospital capacity model</h2>
+        <span class="small-caps">Simulink / SimEvents prototype in JS</span>
+      </div>
+      <div class="panel-body">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <form id="simForm" class="mb-0">
+              <div class="mb-3">
+                <label class="form-label d-flex justify-content-between" for="simPatients">Diabetic patients screened per day <output class="readout" id="simPatientsOut" for="simPatients">80</output></label>
+                <input class="form-range" type="range" id="simPatients" min="20" max="200" step="5" value="80">
+                <div class="score-scale"><span>20</span><span>200</span></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label d-flex justify-content-between" for="simDoctors">Ophthalmologists reading photos <output class="readout" id="simDoctorsOut" for="simDoctors">2</output></label>
+                <input class="form-range" type="range" id="simDoctors" min="1" max="5" step="1" value="2">
+                <div class="score-scale"><span>1</span><span>5</span></div>
+              </div>
+            </form>
+            <details class="assumptions">
+              <summary>Model assumptions</summary>
+              <ul class="mb-0 mt-2" id="simAssumptions"></ul>
+            </details>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="sim-out" aria-live="polite">
+              <div class="sim-col">
+                <h3>Before AI · doctor reads every photo</h3>
+                <span class="small-caps">Wait for a report</span>
+                <span class="sim-big" id="waitBefore">—</span>
+                <div class="bar-track"><div class="bar-fill" id="waitBeforeBar"></div></div>
+                <span class="small-caps">Doctor workload</span>
+                <span class="sim-big" id="loadBefore">—</span>
+                <div class="bar-track"><div class="bar-fill" id="loadBeforeBar"></div></div>
+                <p class="mb-0 small" id="capBefore"></p>
+              </div>
+              <div class="sim-col after">
+                <h3>With Zekrom AI triage</h3>
+                <span class="small-caps">Wait for a report</span>
+                <span class="sim-big" id="waitAfter">—</span>
+                <div class="bar-track"><div class="bar-fill after" id="waitAfterBar"></div></div>
+                <span class="small-caps">Doctor workload</span>
+                <span class="sim-big" id="loadAfter">—</span>
+                <div class="bar-track"><div class="bar-fill after" id="loadAfterBar"></div></div>
+                <p class="mb-0 small" id="capAfter"></p>
+              </div>
+            </div>
+            <p class="inset sim-saving mb-0" id="simSaving"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. Protocol + sprint log (for viva) ============ -->
+    <section class="mt-4" aria-labelledby="logTitle">
+      <h2 class="section-title h4" id="logTitle">Clinical protocol and sprint release log</h2>
+      <div class="accordion faq" id="logAccordion">
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#logAlgo" aria-expanded="false" aria-controls="logAlgo">SIH26038 decision flow (final pseudocode)</button>
+          </h3>
+          <div id="logAlgo" class="accordion-collapse collapse" data-bs-parent="#logAccordion">
+            <div class="accordion-body">
+<pre class="protocol-code">INPUT  patientID (String), imagePath (String), quality (0-100), riskScore (0-100)
+
+IF quality &lt; 50 THEN
+    status ← "BLURRY"
+    SHOW "Photo is blurry, please retake"
+    STOP                                  // AI inference is not run
+ELSE
+    SHOW spinner "Preparing image and running MATLAB AI test..."  (1.5 s)
+    IF riskScore ≥ 75 THEN
+        status ← "HIGH RISK"
+        SHOW "HIGH RISK - damaged blood vessels highlighted"
+        SHOW "AI heatmap displayed on screen"  + Grad-CAM overlay
+    ELSE
+        status ← "ROUTINE"
+        SHOW "Routine Checkup - No heatmap needed"
+    END IF
+END IF
+SAVE patient → zekromCurrentPatient, zekromHistory
+GENERATE printable report for patientID</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#logSprint" aria-expanded="false" aria-controls="logSprint">Agile sprint log · user stories and acceptance criteria</button>
+          </h3>
+          <div id="logSprint" class="accordion-collapse collapse" data-bs-parent="#logAccordion">
+            <div class="accordion-body">
+              <div class="table-scroll">
+                <table class="clinical-table">
+                  <caption>Team Zekrom sprint backlog (Semester 1)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Sprint</th>
+                      <th scope="col">User story</th>
+                      <th scope="col">Acceptance criteria</th>
+                      <th scope="col">Page</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num" rowspan="2">1</td>
+                      <td>As a PHC operator, I want to register a patient and upload a retina photo, so the case reaches a doctor.</td>
+                      <td>All required fields validated; ID format ZK-YYYYMMDD-XXXX; consent required; photo preview shown.</td>
+                      <td>screening.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td>As an operator, I want blurry photos rejected, so the AI never grades a bad image.</td>
+                      <td>Quality &lt; 50 shows "Photo is blurry, please retake" and no spinner or heatmap.</td>
+                      <td>result.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num" rowspan="2">2</td>
+                      <td>As an ophthalmologist, I want to see where the AI looked, so I can trust or reject its result.</td>
+                      <td>Risk ≥ 75 shows Grad-CAM with on/off, 0–100% opacity, 1×/1.5× zoom and split view.</td>
+                      <td>result.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td>As a doctor, I want to confirm the grade and referral, so the patient gets one clear decision.</td>
+                      <td>Sign-off saves to both localStorage keys and opens the report.</td>
+                      <td>result.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num" rowspan="2">3</td>
+                      <td>As a patient, I want my report in Tamil with voice advice, so I understand it without reading English.</td>
+                      <td>Report opens in the saved language; audio plays; prints cleanly on A4.</td>
+                      <td>report.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td>As a district officer, I want a filterable queue and a capacity model, so I can plan doctor time.</td>
+                      <td>Filters and search update the table instantly; sliders update both columns of the model.</td>
+                      <td>workflow.html</td>
+                      <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Done</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">4</td>
+                      <td>As the team, we want the real MATLAB model to replace the score sliders.</td>
+                      <td>Model exports quality, risk and Grad-CAM image for each photo.</td>
+                      <td>MATLAB</td>
+                      <td><span class="triage triage-pending"><i class="bi bi-hourglass-split" aria-hidden="true"></i>Planned</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Staff sign-in modal (same on every page) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="loginTitle"><i class="bi bi-shield-lock" aria-hidden="true"></i> Staff sign-in</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="visually-note">Demo sign-in for the prototype. Nothing is sent to a server and the password is never saved.</p>
+
+          <div class="signed-in-box mb-3" id="signedInBox" hidden>
+            <p class="mb-2"><i class="bi bi-person-check" aria-hidden="true"></i> Signed in: <strong id="signedInWho"></strong></p>
+            <button type="button" class="btn btn-outline-clinical btn-sm" id="signOutBtn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Official email<span class="req">*</span></label>
+              <input class="form-control" type="email" id="loginEmail" name="loginEmail" placeholder="kavitha.anm@pollachiphc.tn.gov.in" autocomplete="username" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginPassword">Password<span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="loginPassword" name="loginPassword" minlength="6" autocomplete="current-password" required>
+                <button type="button" class="password-eye" id="togglePassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="form-text">At least 6 characters.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginRole">Role<span class="req">*</span></label>
+              <select class="form-select" id="loginRole" name="loginRole" required>
+                <option value="">Select your role</option>
+                <option>PHC Nurse Operator</option>
+                <option>Reviewing Ophthalmologist</option>
+                <option>District Nodal Officer</option>
+              </select>
+              <div class="invalid-feedback">Choose a role.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember this session on this computer</label>
+            </div>
+            <button type="submit" class="btn btn-clinical w-100"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Sign in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-top">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h2>Zekrom Tele-Ophthalmology</h2>
+          <p class="mb-2">Diabetic retinopathy screening for Primary Health Centres in Coimbatore district, with an eye doctor reviewing every result.</p>
+          <p class="mb-0">Student prototype for Smart India Hackathon problem <span class="mono">SIH26038</span> (MathWorks). Not a medical device.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="screening.html">Screening</a></li>
+            <li><a href="result.html">AI Result</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="workflow.html">PHC Workflow</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Contacts</h2>
+          <ul>
+            <li>Health helpline <a href="tel:104">104</a></li>
+            <li>Ambulance <a href="tel:108">108</a></li>
+            <li>CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2>Image credits</h2>
+          <p class="credits mb-0">
+            Slit-lamp examination: JeevaMuthuramalingam, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (resized).
+            Normal fundus photographs: Mikael Häggström, CC0 (blurred copy made by Team Zekrom).
+            Diabetic retinopathy fundus: Hao S. et al., <em>PLoS One</em> 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped).
+            Heatmap overlay: illustrative, made by Team Zekrom.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="footerYear">2026</span> Team Zekrom · Sri Krishna College of Engineering and Technology (SKCET), Kuniyamuthur, Coimbatore</span>
+        <span class="mono">HTML5 · CSS3 · Bootstrap 5.3.9 · ES6</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Bootstrap first, then shared code, then this page's code -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/workflow.js"></script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zekrom · Coimbatore District Diabetic Eye Screening (SIH26038)</title>
+  <meta name="description" content="Tele-ophthalmology portal for diabetic retinopathy screening at Primary Health Centres in Coimbatore district. Team Zekrom, SIH26038.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: IBM Plex Sans (UI), IBM Plex Mono (IDs, grades, scores), Source Serif 4 (report masthead), Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 + Bootstrap Icons 1.11.3 (jsDelivr CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our hospital design system (always last) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Institutional utility bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-network"><i class="bi bi-hospital" aria-hidden="true"></i>Coimbatore District Tele-Ophthalmology Network · <span class="mono">SIH26038</span></p>
+      <ul class="utility-links">
+        <li><i class="bi bi-telephone" aria-hidden="true"></i> Health helpline <a href="tel:104">104</a> · CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+        <li>Team Zekrom · MathWorks</li>
+        <li><span class="proto-tag">Academic prototype</span></li>
+        <li>
+          <button type="button" class="staff-pill" id="staffPill" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <span class="staff-dot" aria-hidden="true"></span><span data-staff-label>Operator login</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main header + navigation -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="6" fill="#0A3A5A"/>
+            <path d="M6 20c3.6-6.2 8.4-9.3 14-9.3S30.4 13.8 34 20c-3.6 6.2-8.4 9.3-14 9.3S9.6 26.2 6 20Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="20" cy="20" r="5.2" fill="#00897B" stroke="#D4A437" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="2" fill="#FFFFFF"/>
+          </svg>
+          <span>
+            <span class="brand-name">Zekrom</span>
+            <span class="brand-sub">Diabetic Eye Screening · Coimbatore</span>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="screening.html">Screening</a></li>
+            <li class="nav-item"><a class="nav-link" href="result.html">AI Result</a></li>
+            <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="workflow.html">PHC Workflow</a></li>
+          </ul>
+          <a class="btn btn-clinical btn-sm my-2 my-lg-0" href="screening.html"><i class="bi bi-plus-lg" aria-hidden="true"></i> New Screening</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. Hero: real clinic photo + live queue numbers ============ -->
+    <section class="home-hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="hero-kicker">District diabetic eye screening · Coimbatore</span>
+            <h1 id="heroTitle">Retina photos taken at the PHC, read by an eye doctor within days.</h1>
+            <p class="hero-lead">
+              Health workers at Primary Health Centres photograph the retina of every person with diabetes.
+              Zekrom checks the photo quality, gives an AI risk score with a Grad-CAM heatmap, and sends
+              urgent cases to Coimbatore Medical College Hospital or Aravind Eye Hospital.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-clinical btn-lg" href="screening.html"><i class="bi bi-person-plus" aria-hidden="true"></i> Start Patient Screening</a>
+              <a class="btn btn-outline-clinical btn-lg" href="workflow.html"><i class="bi bi-list-check" aria-hidden="true"></i> Open District Queue</a>
+            </div>
+
+            <p class="small-caps mb-2">Today's PHC queue (from this browser)</p>
+            <div class="queue-strip" role="group" aria-label="Live queue numbers">
+              <div class="queue-cell"><span class="queue-num" data-stat="total">0</span><span class="queue-label">Screened</span></div>
+              <div class="queue-cell is-high"><span class="queue-num" data-stat="high">0</span><span class="queue-label">High risk</span></div>
+              <div class="queue-cell is-routine"><span class="queue-num" data-stat="routine">0</span><span class="queue-label">Routine</span></div>
+              <div class="queue-cell is-blurry"><span class="queue-num" data-stat="blurry">0</span><span class="queue-label">Retake</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <figure class="hero-figure">
+              <img src="assets/images/clinic-hero.jpg" data-fallback="clinic" width="1600" height="1062"
+                   alt="An optometrist examines a young woman's eye with a slit lamp at an eye hospital in Tamil Nadu">
+              <figcaption>
+                <span>Slit-lamp examination, Mugavari Eye Hospital, Tamil Nadu</span>
+                <span>Photo: JeevaMuthuramalingam · CC BY-SA 4.0</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-band">
+      <div class="container">
+        <p class="mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i>
+          <strong>Who should be screened:</strong> every person with diabetes, at least once a year, even when their eyesight feels normal.
+          Early diabetic retinopathy usually has no symptoms.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2. Clinical visual atlas ============ -->
+    <section class="section" aria-labelledby="atlasTitle">
+      <div class="container">
+        <h2 class="section-title" id="atlasTitle">Clinical visual atlas</h2>
+        <p class="section-intro">Three real fundus photographs and how Zekrom handles each one. Every card opens the matching demo patient in the ophthalmologist viewer.</p>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <article class="panel atlas-card" aria-labelledby="atlasNormal">
+              <figure class="atlas-figure">
+                <img src="assets/images/retina-healthy.jpg" data-fallback="healthy" width="900" height="900" loading="lazy"
+                     alt="Healthy retina: clear optic disc, normal blood vessels, dark central macula, no lesions">
+                <figcaption>Normal left eye, macula-centred. Mikael Häggström, CC0.</figcaption>
+              </figure>
+              <div class="atlas-body">
+                <div class="atlas-meta"><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Routine</span><span class="icdr-tag">ICDR 0</span></div>
+                <h3 id="atlasNormal">Normal retina</h3>
+                <p>No microaneurysms, bleeds or exudates. AI risk stays low, no heatmap is needed and the patient returns for yearly screening.</p>
+                <a class="btn btn-outline-clinical btn-sm" href="result.html?id=ZK-20261127-3157"><i class="bi bi-display" aria-hidden="true"></i> Inspect live case</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="panel atlas-card" aria-labelledby="atlasDR">
+              <figure class="atlas-figure">
+                <img src="assets/images/retina-highrisk.jpg" data-fallback="highrisk" width="900" height="900" loading="lazy"
+                     alt="Retina with diabetic retinopathy: yellow hard exudates above the macula, microaneurysms and small haemorrhages">
+                <img class="atlas-heat" src="assets/images/retina-gradcam.png" data-fallback="gradcam" width="900" height="900" loading="lazy" alt="">
+                <figcaption>Hard exudates, microaneurysms, haemorrhages. Hao S. et al., PLoS One 2022, CC BY 4.0. Heatmap: illustrative.</figcaption>
+              </figure>
+              <div class="atlas-body">
+                <div class="atlas-meta"><span class="triage triage-high"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>High risk</span><span class="icdr-tag">AI: ICDR 3</span></div>
+                <h3 id="atlasDR">Referable diabetic retinopathy + Grad-CAM</h3>
+                <p>The attention map sits on the exudate cluster and the bleed beside the fovea, so the doctor can check the AI looked at real lesions.</p>
+                <a class="btn btn-outline-clinical btn-sm" href="result.html?id=ZK-20261128-4821"><i class="bi bi-display" aria-hidden="true"></i> Inspect live case</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="panel atlas-card" aria-labelledby="atlasBlur">
+              <figure class="atlas-figure">
+                <img src="assets/images/retina-blurry.jpg" data-fallback="blurry" width="900" height="900" loading="lazy"
+                     alt="Out-of-focus, dark retina photo with glare at the top left; vessels cannot be seen">
+                <figcaption>Defocus and glare added to a CC0 normal-eye photo to show a failed capture.</figcaption>
+              </figure>
+              <div class="atlas-body">
+                <div class="atlas-meta"><span class="triage triage-blurry"><i class="bi bi-camera-fill" aria-hidden="true"></i>Blurry</span><span class="icdr-tag">Ungradable</span></div>
+                <h3 id="atlasBlur">Out-of-focus / glare photo</h3>
+                <p>Image quality below 50. Zekrom does not run the AI on it and asks the operator to retake the photo, usually after dilating the pupil.</p>
+                <a class="btn btn-outline-clinical btn-sm" href="result.html?id=ZK-20261126-7604"><i class="bi bi-display" aria-hidden="true"></i> Inspect live case</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ICDR grading & referral matrix (rowspan + colspan) ============ -->
+    <section class="section section-alt" aria-labelledby="matrixTitle">
+      <div class="container">
+        <h2 class="section-title" id="matrixTitle">ICDR 5-stage grading and referral matrix</h2>
+        <p class="section-intro">International Clinical Diabetic Retinopathy (ICDR) severity scale with follow-up times from the ICO Guidelines for Diabetic Eye Care (2017) for low- and intermediate-resource settings. NHS DESP grades are shown as an approximate match.</p>
+
+        <div class="table-scroll">
+          <table class="clinical-table">
+            <caption>Diabetic retinopathy grading, triage and follow-up used by Zekrom PHCs</caption>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">ICDR stage</th>
+                <th scope="col" rowspan="2">Group</th>
+                <th scope="col" rowspan="2">Severity</th>
+                <th scope="col" rowspan="2">What the grader sees</th>
+                <th scope="col" rowspan="2">NHS DESP (approx.)</th>
+                <th scope="colgroup" colspan="2">Triage action</th>
+                <th scope="colgroup" colspan="2">Follow-up timeline</th>
+              </tr>
+              <tr>
+                <th scope="col">Zekrom status</th>
+                <th scope="col">Referral</th>
+                <th scope="col">Re-examine</th>
+                <th scope="col">Specialist</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">0</td>
+                <th scope="row" class="group-cell">No DR</th>
+                <td>No apparent retinopathy</td>
+                <td>No abnormalities</td>
+                <td class="num">R0</td>
+                <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Routine</span></td>
+                <td>Not required</td>
+                <td>1–2 years</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="num">1</td>
+                <th scope="rowgroup" rowspan="3" class="group-cell">Non-proliferative DR (NPDR)</th>
+                <td>Mild</td>
+                <td>Microaneurysms only</td>
+                <td class="num">R1</td>
+                <td><span class="triage triage-routine"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Routine</span></td>
+                <td>Not required</td>
+                <td>1–2 years</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td>Moderate</td>
+                <td>More than microaneurysms (dot/blot haemorrhages, hard exudates, cotton-wool spots) but less than severe</td>
+                <td class="num">R1 / R2</td>
+                <td><span class="triage triage-pending"><i class="bi bi-hourglass-split" aria-hidden="true"></i>Doctor grades</span></td>
+                <td>Refer (non-urgent)</td>
+                <td>6–12 months</td>
+                <td>Non-urgent</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td>Severe</td>
+                <td>Any 4-2-1 sign, no new vessels (see criteria below)</td>
+                <td class="num">R2 (higher risk)</td>
+                <td><span class="triage triage-high"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>High risk</span></td>
+                <td>Refer</td>
+                <td>—</td>
+                <td>Within 3 months</td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <th scope="row" class="group-cell">PDR</th>
+                <td>Proliferative</td>
+                <td>New vessels on disc or elsewhere, pre-retinal or vitreous haemorrhage</td>
+                <td class="num">R3A</td>
+                <td><span class="triage triage-high"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>High risk</span></td>
+                <td>Urgent referral</td>
+                <td>—</td>
+                <td>Within 1 month</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5"><i class="bi bi-camera-fill" aria-hidden="true"></i> Image quality score below 50 (ungradable photo)</td>
+                <td><span class="triage triage-blurry"><i class="bi bi-camera-fill" aria-hidden="true"></i>Blurry</span></td>
+                <td colspan="3">AI not run. Retake the photo; if still ungradable, refer for slit-lamp examination.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <h3>4-2-1 rule for severe NPDR</h3>
+            <p class="mb-1">Severe NPDR is graded when <strong>any one</strong> of these is present and there are no signs of proliferative DR:</p>
+            <ol class="criteria-list">
+              <li><strong>4</strong> quadrants with severe intraretinal haemorrhages (and microaneurysms)</li>
+              <li><strong>2</strong> or more quadrants with definite venous beading</li>
+              <li><strong>1</strong> or more quadrant with prominent intraretinal microvascular abnormalities (IRMA)</li>
+            </ol>
+          </div>
+          <div class="col-lg-6">
+            <p class="inset mt-lg-4"><strong>Why the AI never sets ICDR 2 on its own:</strong> moderate NPDR needs a careful look at lesion count and location. Zekrom flags the risk; the reviewing ophthalmologist confirms the final grade on the AI Result page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. Hub-and-spoke referral map + PHC protocol ============ -->
+    <section class="section" aria-labelledby="mapTitle">
+      <div class="container">
+        <h2 class="section-title" id="mapTitle">District hub-and-spoke referral</h2>
+        <p class="section-intro">PHCs (spokes) capture and upload photos. Referral hospitals in Coimbatore city (hubs) see the patients who need an eye specialist.</p>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <figure class="panel map-figure">
+              <iframe class="map-frame"
+                      title="OpenStreetMap of central Coimbatore with Coimbatore Medical College Hospital marked"
+                      src="https://www.openstreetmap.org/export/embed.html?bbox=76.935%2C10.970%2C77.040%2C11.040&amp;layer=mapnik&amp;marker=10.99641%2C76.97024"
+                      loading="lazy"></iframe>
+              <figcaption>
+                Marker: Coimbatore Medical College Hospital (government hospital), central Coimbatore. Aravind Eye Hospital is on Avinashi Road, Civil Aerodrome Post.
+                <a href="https://www.openstreetmap.org/?mlat=10.99641&amp;mlon=76.97024#map=14/10.99641/76.97024">Open larger map</a> · Map data © OpenStreetMap contributors
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="panel">
+              <div class="panel-head"><h3>PHC screening protocol</h3><span class="small-caps">4 steps</span></div>
+              <div class="panel-body">
+                <ol class="protocol-list">
+                  <li><strong>Register the patient</strong> PHC, ID, diabetes history and consent on the Screening form.</li>
+                  <li><strong>Capture the fundus photo</strong> Dim room, macula-centred photo of each eye (OD, then OS).</li>
+                  <li><strong>Quality gate and AI</strong> Quality below 50 is retaken. Otherwise the MATLAB model scores risk and draws the heatmap.</li>
+                  <li><strong>Doctor sign-off and referral</strong> The ophthalmologist confirms the grade and the patient gets a printed Tamil / English report.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="panel mt-3">
+              <div class="panel-head"><h3>Spokes and hubs</h3></div>
+              <div class="panel-body">
+                <p class="small-caps mb-1">Spoke PHCs</p>
+                <ul class="hub-list mb-3">
+                  <li>Pollachi PHC</li>
+                  <li>Kinathukadavu PHC</li>
+                  <li>Thondamuthur PHC</li>
+                  <li>Annur PHC</li>
+                  <li>Sulur PHC</li>
+                  <li>Mettupalayam PHC</li>
+                </ul>
+                <p class="small-caps mb-1">Referral hubs</p>
+                <ul class="mb-0">
+                  <li>Coimbatore Medical College Hospital, central Coimbatore</li>
+                  <li>Aravind Eye Hospital, Avinashi Road</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. Academic & project team (understated) ============ -->
+    <section class="section section-alt" id="team-details" aria-labelledby="teamTitle">
+      <div class="container">
+        <h2 class="section-title" id="teamTitle">Academic and project team</h2>
+        <p class="section-intro">Semester 1 SDP project at Sri Krishna College of Engineering and Technology (SKCET), Kuniyamuthur, Coimbatore.</p>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <dl class="kv panel panel-body">
+              <dt>Problem statement</dt>
+              <dd><span class="mono">SIH26038</span> · Explainable AI for Diabetic Retinopathy Screening in Rural India</dd>
+              <dt>Institution</dt>
+              <dd>Sri Krishna College of Engineering and Technology (SKCET), Kuniyamuthur, Coimbatore</dd>
+              <dt>Department · Class</dt>
+              <dd>Computer Science and Engineering · I B.E. CSE, Section G</dd>
+            </dl>
+          </div>
+          <div class="col-lg-8">
+            <div class="table-scroll">
+              <table class="clinical-table academic-table">
+                <caption>Team Zekrom · members and page ownership</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Member</th>
+                    <th scope="col">Reg. No.</th>
+                    <th scope="col">Class</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Pages owned</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="member-row">
+                    <td>Navin Shanjai U</td>
+                    <td class="mono">26CS530</td>
+                    <td>I B.E. CSE</td>
+                    <td>Design system, home portal</td>
+                    <td><a href="index.html">index.html</a>, style.css, common.js</td>
+                  </tr>
+                  <tr class="member-row">
+                    <td>Nithish D</td>
+                    <td class="mono">26CS542</td>
+                    <td>I B.E. CSE</td>
+                    <td>PHC intake and image quality</td>
+                    <td><a href="screening.html">screening.html</a>, screening.js</td>
+                  </tr>
+                  <tr class="member-row">
+                    <td>D Nirvin Abinesh</td>
+                    <td class="mono">26CS535</td>
+                    <td>I B.E. CSE</td>
+                    <td>PACS viewer and doctor sign-off</td>
+                    <td><a href="result.html">result.html</a>, result.js</td>
+                  </tr>
+                  <tr class="member-row">
+                    <td>Neeraj SN</td>
+                    <td class="mono">26CS532</td>
+                    <td>I B.E. CSE</td>
+                    <td>Reports and district workflow</td>
+                    <td><a href="report.html">report.html</a>, <a href="workflow.html">workflow.html</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. Clinical FAQ ============ -->
+    <section class="section" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <h2 class="section-title" id="faqTitle">Questions from patients and staff</h2>
+            <div class="accordion faq mt-3" id="faq">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">What is diabetic retinopathy?</button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                  <div class="accordion-body">Damage to the small blood vessels of the retina caused by diabetes. The vessels can leak fluid and fat (exudates) or bleed. In early stages there is usually no pain and no change in vision, which is why yearly photographs are needed.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Why is a photo sometimes rejected?</button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">A blurred, dark or glare-filled photo can hide early damage. If the image quality score is below 50, Zekrom shows "Photo is blurry, please retake" and does not run the AI. Dilating the pupil or cleaning the lens usually fixes it.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">What does the Grad-CAM heatmap show?</button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Gradient-weighted Class Activation Mapping colours the parts of the photo that most influenced the AI: red is strong influence, blue is weak. It helps the doctor confirm the AI looked at real lesions. The heatmap on this prototype is illustrative; the final one will come from the MATLAB <span class="mono">gradCAM</span> function.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Does the AI replace the eye doctor?</button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">No. It sorts the queue so urgent eyes are seen first. An ophthalmologist confirms every grade and decides the referral.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Where is patient data stored?</button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">In this prototype, only in this browser's localStorage. There is no server. A real deployment would need consent-based, secure storage under India's Digital Personal Data Protection Act, 2023.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Staff sign-in modal (same on every page) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="loginTitle"><i class="bi bi-shield-lock" aria-hidden="true"></i> Staff sign-in</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="visually-note">Demo sign-in for the prototype. Nothing is sent to a server and the password is never saved.</p>
+
+          <div class="signed-in-box mb-3" id="signedInBox" hidden>
+            <p class="mb-2"><i class="bi bi-person-check" aria-hidden="true"></i> Signed in: <strong id="signedInWho"></strong></p>
+            <button type="button" class="btn btn-outline-clinical btn-sm" id="signOutBtn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Official email<span class="req">*</span></label>
+              <input class="form-control" type="email" id="loginEmail" name="loginEmail" placeholder="kavitha.anm@pollachiphc.tn.gov.in" autocomplete="username" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginPassword">Password<span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="loginPassword" name="loginPassword" minlength="6" autocomplete="current-password" required>
+                <button type="button" class="password-eye" id="togglePassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="form-text">At least 6 characters.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginRole">Role<span class="req">*</span></label>
+              <select class="form-select" id="loginRole" name="loginRole" required>
+                <option value="">Select your role</option>
+                <option>PHC Nurse Operator</option>
+                <option>Reviewing Ophthalmologist</option>
+                <option>District Nodal Officer</option>
+              </select>
+              <div class="invalid-feedback">Choose a role.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember this session on this computer</label>
+            </div>
+            <button type="submit" class="btn btn-clinical w-100"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Sign in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-top">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h2>Zekrom Tele-Ophthalmology</h2>
+          <p class="mb-2">Diabetic retinopathy screening for Primary Health Centres in Coimbatore district, with an eye doctor reviewing every result.</p>
+          <p class="mb-0">Student prototype for Smart India Hackathon problem <span class="mono">SIH26038</span> (MathWorks). Not a medical device.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="screening.html">Screening</a></li>
+            <li><a href="result.html">AI Result</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="workflow.html">PHC Workflow</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Contacts</h2>
+          <ul>
+            <li>Health helpline <a href="tel:104">104</a></li>
+            <li>Ambulance <a href="tel:108">108</a></li>
+            <li>CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2>Image credits</h2>
+          <p class="credits mb-0">
+            Slit-lamp examination: JeevaMuthuramalingam, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (resized).
+            Normal fundus photographs: Mikael Häggström, CC0 (blurred copy made by Team Zekrom).
+            Diabetic retinopathy fundus: Hao S. et al., <em>PLoS One</em> 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped).
+            Heatmap overlay: illustrative, made by Team Zekrom.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="footerYear">2026</span> Team Zekrom · Sri Krishna College of Engineering and Technology (SKCET), Kuniyamuthur, Coimbatore</span>
+        <span class="mono">HTML5 · CSS3 · Bootstrap 5.3.9 · ES6</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Bootstrap first, then shared code, then this page's code -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

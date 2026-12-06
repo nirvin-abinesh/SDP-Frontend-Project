@@ -1,0 +1,8 @@
+# Old first-version files kept only on this computer (not used by the website)
+SDPproject.css
+SDPproject.js
+
+# Editor and system files
+.vscode/
+Thumbs.db
+desktop.ini

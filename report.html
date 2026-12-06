@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Screening Report · Zekrom Diabetic Eye Screening</title>
+  <meta name="description" content="Printable A4 bilingual diabetic retinopathy screening report with doctor referral, Tamil advice and audio.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: IBM Plex Sans (UI), IBM Plex Mono (IDs, grades, scores), Source Serif 4 (report masthead), Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 + Bootstrap Icons 1.11.3 (jsDelivr CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our hospital design system (always last) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Institutional utility bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-network"><i class="bi bi-hospital" aria-hidden="true"></i>Coimbatore District Tele-Ophthalmology Network · <span class="mono">SIH26038</span></p>
+      <ul class="utility-links">
+        <li><i class="bi bi-telephone" aria-hidden="true"></i> Health helpline <a href="tel:104">104</a> · CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+        <li>Team Zekrom · MathWorks</li>
+        <li><span class="proto-tag">Academic prototype</span></li>
+        <li>
+          <button type="button" class="staff-pill" id="staffPill" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <span class="staff-dot" aria-hidden="true"></span><span data-staff-label>Operator login</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main header + navigation -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="6" fill="#0A3A5A"/>
+            <path d="M6 20c3.6-6.2 8.4-9.3 14-9.3S30.4 13.8 34 20c-3.6 6.2-8.4 9.3-14 9.3S9.6 26.2 6 20Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="20" cy="20" r="5.2" fill="#00897B" stroke="#D4A437" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="2" fill="#FFFFFF"/>
+          </svg>
+          <span>
+            <span class="brand-name">Zekrom</span>
+            <span class="brand-sub">Diabetic Eye Screening · Coimbatore</span>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="screening.html">Screening</a></li>
+            <li class="nav-item"><a class="nav-link" href="result.html">AI Result</a></li>
+            <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="workflow.html">PHC Workflow</a></li>
+          </ul>
+          <a class="btn btn-clinical btn-sm my-2 my-lg-0" href="screening.html"><i class="bi bi-plus-lg" aria-hidden="true"></i> New Screening</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <div class="container">
+      <ol class="crumbs" aria-label="Breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="workflow.html">PHC Workflow</a></li>
+        <li aria-current="page">Report</li>
+      </ol>
+      <h1>Clinical screening report</h1>
+      <p>A4 sheet for the patient file. Print it or save it as PDF from the print dialog.</p>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+    <div class="report-tools">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <label class="form-label mb-0" for="patientPicker">Patient</label>
+        <select class="form-select form-select-sm" id="patientPicker"></select>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-clinical btn-sm" id="backToViewer" href="result.html"><i class="bi bi-display" aria-hidden="true"></i> Back to viewer</a>
+        <button type="button" class="btn btn-clinical btn-sm" id="printBtn"><i class="bi bi-printer" aria-hidden="true"></i> Print / Save as PDF</button>
+      </div>
+    </div>
+
+    <section class="panel empty-state mb-4" id="noPatient" hidden>
+      <i class="bi bi-file-earmark-x" aria-hidden="true"></i>
+      <h2 class="h5">No report to show</h2>
+      <p>Screen a patient first, or choose one from the queue.</p>
+      <a class="btn btn-clinical" href="screening.html">Start screening</a>
+    </section>
+
+    <article class="a4" id="reportSheet" aria-labelledby="reportTitle" hidden>
+      <!-- Masthead -->
+      <header class="masthead">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="6" fill="#0A3A5A"/>
+          <path d="M6 20c3.6-6.2 8.4-9.3 14-9.3S30.4 13.8 34 20c-3.6 6.2-8.4 9.3-14 9.3S9.6 26.2 6 20Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="20" cy="20" r="5.2" fill="#00897B" stroke="#D4A437" stroke-width="1.2"/>
+          <circle cx="20" cy="20" r="2" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <p class="masthead-title">Zekrom Tele-Ophthalmology Network</p>
+          <p class="masthead-sub" id="mastSub">Coimbatore District Diabetic Eye Screening</p>
+        </div>
+        <div class="masthead-meta" id="mastMeta"></div>
+      </header>
+
+      <h2 class="report-title" id="reportTitle">Diabetic retinopathy screening report</h2>
+
+      <!-- Clinical summary table: rowspan groups + colspan values -->
+      <table class="clinical-table report-table" aria-describedby="reportTitle">
+        <tbody id="summaryBody"></tbody>
+      </table>
+
+      <!-- Image + referral -->
+      <section class="report-block" aria-labelledby="findingsTitle">
+        <h3 id="findingsTitle">Retinal image and doctor referral</h3>
+        <div class="report-findings">
+          <figure class="report-image">
+            <div class="frame">
+              <img id="reportImg" src="assets/images/retina-healthy.jpg" data-fallback="healthy" alt="Patient fundus photograph">
+              <img id="reportHeat" class="report-heat" src="assets/images/retina-gradcam.png" data-fallback="gradcam" alt="Grad-CAM heatmap overlay" hidden>
+            </div>
+            <figcaption id="reportImgCap"></figcaption>
+          </figure>
+          <div class="referral-box" id="referralBox"></div>
+        </div>
+      </section>
+
+      <!-- Patient advice: 3 language tabs + audio -->
+      <section class="report-block advice-block" aria-labelledby="adviceTitle">
+        <h3 id="adviceTitle">Advice</h3>
+        <ul class="nav lang-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-doctor" data-bs-toggle="tab" data-bs-target="#pane-doctor" type="button" role="tab" aria-controls="pane-doctor" aria-selected="false">Doctor clinical summary</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-english" data-bs-toggle="tab" data-bs-target="#pane-english" type="button" role="tab" aria-controls="pane-english" aria-selected="false">English</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-tamil" data-bs-toggle="tab" data-bs-target="#pane-tamil" type="button" role="tab" aria-controls="pane-tamil" aria-selected="false" lang="ta">தமிழ் (Tamil)</button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade advice-panel" id="pane-doctor" role="tabpanel" aria-labelledby="tab-doctor" tabindex="0"></div>
+          <div class="tab-pane fade advice-panel" id="pane-english" role="tabpanel" aria-labelledby="tab-english" tabindex="0"></div>
+          <div class="tab-pane fade advice-panel tamil" id="pane-tamil" role="tabpanel" aria-labelledby="tab-tamil" tabindex="0" lang="ta"></div>
+        </div>
+
+        <div class="audio-row">
+          <span class="small-caps">Voice advice</span>
+          <audio id="adviceAudio" controls preload="none">
+            <source id="adviceSource" src="assets/media/advisory-en.mp3" type="audio/mpeg">
+            Your browser cannot play audio. <a href="assets/media/advisory-en.mp3">Download the advice (MP3)</a>.
+          </audio>
+          <button type="button" class="btn btn-outline-clinical btn-sm" id="readAloudBtn"><i class="bi bi-volume-up" aria-hidden="true"></i> <span>Read aloud</span></button>
+          <span class="visually-note" id="audioNote">English recording</span>
+        </div>
+      </section>
+
+      <div class="sign-row">
+        <div class="sign-line">PHC operator<br><span id="signOperator"></span></div>
+        <div class="sign-line">Reviewing ophthalmologist<br><span id="signDoctor"></span></div>
+        <div class="sign-line">Medical officer / PHC seal</div>
+      </div>
+
+      <p class="report-foot" id="reportFoot"></p>
+    </article>
+  </main>
+
+  <!-- Staff sign-in modal (same on every page) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="loginTitle"><i class="bi bi-shield-lock" aria-hidden="true"></i> Staff sign-in</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="visually-note">Demo sign-in for the prototype. Nothing is sent to a server and the password is never saved.</p>
+
+          <div class="signed-in-box mb-3" id="signedInBox" hidden>
+            <p class="mb-2"><i class="bi bi-person-check" aria-hidden="true"></i> Signed in: <strong id="signedInWho"></strong></p>
+            <button type="button" class="btn btn-outline-clinical btn-sm" id="signOutBtn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Official email<span class="req">*</span></label>
+              <input class="form-control" type="email" id="loginEmail" name="loginEmail" placeholder="kavitha.anm@pollachiphc.tn.gov.in" autocomplete="username" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginPassword">Password<span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="loginPassword" name="loginPassword" minlength="6" autocomplete="current-password" required>
+                <button type="button" class="password-eye" id="togglePassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="form-text">At least 6 characters.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="loginRole">Role<span class="req">*</span></label>
+              <select class="form-select" id="loginRole" name="loginRole" required>
+                <option value="">Select your role</option>
+                <option>PHC Nurse Operator</option>
+                <option>Reviewing Ophthalmologist</option>
+                <option>District Nodal Officer</option>
+              </select>
+              <div class="invalid-feedback">Choose a role.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember this session on this computer</label>
+            </div>
+            <button type="submit" class="btn btn-clinical w-100"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Sign in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-top">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h2>Zekrom Tele-Ophthalmology</h2>
+          <p class="mb-2">Diabetic retinopathy screening for Primary Health Centres in Coimbatore district, with an eye doctor reviewing every result.</p>
+          <p class="mb-0">Student prototype for Smart India Hackathon problem <span class="mono">SIH26038</span> (MathWorks). Not a medical device.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="screening.html">Screening</a></li>
+            <li><a href="result.html">AI Result</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="workflow.html">PHC Workflow</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Contacts</h2>
+          <ul>
+            <li>Health helpline <a href="tel:104">104</a></li>
+            <li>Ambulance <a href="tel:108">108</a></li>
+            <li>CMCH <a href="tel:+914222301393">0422-2301393</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2>Image credits</h2>
+          <p class="credits mb-0">
+            Slit-lamp examination: JeevaMuthuramalingam, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (resized).
+            Normal fundus photographs: Mikael Häggström, CC0 (blurred copy made by Team Zekrom).
+            Diabetic retinopathy fundus: Hao S. et al., <em>PLoS One</em> 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped).
+            Heatmap overlay: illustrative, made by Team Zekrom.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span id="footerYear">2026</span> Team Zekrom · Sri Krishna College of Engineering and Technology (SKCET), Kuniyamuthur, Coimbatore</span>
+        <span class="mono">HTML5 · CSS3 · Bootstrap 5.3.9 · ES6</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Bootstrap first, then shared code, then this page's code -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
